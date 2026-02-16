@@ -1,0 +1,17 @@
+---
+
+- debug: msg="Append to list using default([]) for safe initialization"
+
+- name: Append to a list that may not exist yet (safe pattern)
+  set_fact:
+    safe_list: "{{ safe_list | default([]) + ['first'] }}"
+
+- name: Demonstrate list created from undefined variable
+  debug: var=safe_list
+
+- name: Append another item using the same safe pattern
+  set_fact:
+    safe_list: "{{ safe_list | default([]) + ['second'] }}"
+
+- name: Demonstrate list after second append
+  debug: var=safe_list

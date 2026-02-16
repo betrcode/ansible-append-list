@@ -7,6 +7,67 @@ The original blog post can be found at:
 
 The examples make use of the builtin [set_fact module](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/set_fact_module.html).
 
+## Methods demonstrated
+
+### Using the `+` operator (original examples)
+
+The `+` operator concatenates two lists. Wrap a single item in brackets to append it:
+
+```yaml
+# Merge two lists
+merged: "{{ list_one + list_two }}"
+
+# Append a single item
+my_list: "{{ my_list + [new_item] }}"
+```
+
+Works with all types: strings, integers, booleans, maps, and nested lists.
+
+### Using the `union` filter
+
+The [`union` filter](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/union_filter.html) merges two lists and **removes duplicates**:
+
+```yaml
+result: "{{ list_one | union(list_two) }}"
+```
+
+Use this when you need to combine lists but avoid duplicate entries.
+
+### Using the `flatten` filter
+
+The [`flatten` filter](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/flatten_filter.html) takes a list of lists and flattens it into a single list:
+
+```yaml
+result: "{{ [existing_list, [new_item]] | flatten }}"
+```
+
+Useful when building a list from multiple sources or when you have nested lists.
+
+### Using `set_fact` in a loop
+
+You can build a list iteratively by looping over items:
+
+```yaml
+- set_fact:
+    collected: "{{ collected + [item] }}"
+  loop:
+    - apple
+    - banana
+    - cherry
+```
+
+Useful when you need to conditionally append items using `when` on each iteration.
+
+### Using the `default([])` filter for safe initialization
+
+Append to a list without needing to initialize it first:
+
+```yaml
+my_list: "{{ my_list | default([]) + [new_item] }}"
+```
+
+This avoids errors when the variable hasn't been defined yet.
+
 ## How to run demonstration
 `ansible-playbook demo-append-list.yml`
 

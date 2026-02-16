@@ -1,0 +1,26 @@
+---
+
+- debug: msg="Append to list in a loop using set_fact"
+
+- name: Initialize an empty list
+  set_fact:
+    collected: []
+
+- name: Append items in a loop
+  set_fact:
+    collected: "{{ collected + [item] }}"
+  loop:
+    - apple
+    - banana
+    - cherry
+
+- name: Demonstrate list built from loop
+  debug: var=collected
+
+- name: Append items from a variable list using loop
+  set_fact:
+    collected: "{{ collected + [item] }}"
+  loop: "{{ ['date', 'elderberry'] }}"
+
+- name: Demonstrate list after second loop
+  debug: var=collected

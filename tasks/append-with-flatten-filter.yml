@@ -1,0 +1,29 @@
+---
+
+- debug: msg="Append to list using the flatten filter"
+
+- name: Setup a list and items to append
+  set_fact:
+    my_list:
+      - 1
+      - 2
+      - 3
+    new_items:
+      - 4
+      - 5
+
+- debug: var=my_list
+
+- name: Append using flatten to merge nested lists
+  set_fact:
+    my_list: "{{ [my_list, new_items] | flatten }}"
+
+- name: Demonstrate flattened result
+  debug: var=my_list
+
+- name: Append a single item using flatten
+  set_fact:
+    my_list: "{{ [my_list, [6]] | flatten }}"
+
+- name: Demonstrate appending single item with flatten
+  debug: var=my_list
