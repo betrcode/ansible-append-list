@@ -9,3 +9,7 @@
     - import_tasks: tasks/append-integer-to-list.yml
     - import_tasks: tasks/append-boolean-to-list.yml
     - import_tasks: tasks/append-string-to-list.yml
+    - import_tasks: tasks/append-with-union-filter.yml
+    - import_tasks: tasks/append-with-flatten-filter.yml
+    - import_tasks: tasks/append-in-loop.yml
+    - import_tasks: tasks/append-with-default.yml

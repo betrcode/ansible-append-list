@@ -1,0 +1,32 @@
+---
+
+- debug: msg="Append to list using the union filter (deduplicates)"
+
+- name: Setup two lists with overlapping values
+  set_fact:
+    list_one:
+      - 1
+      - 2
+      - 3
+    list_two:
+      - 3
+      - 4
+      - 5
+
+- debug: var=list_one
+
+- debug: var=list_two
+
+- name: Merge lists with union (removes duplicates)
+  set_fact:
+    lists_union: "{{ list_one | union(list_two) }}"
+
+- name: Demonstrate union result (no duplicate 3)
+  debug: var=lists_union
+
+- name: Append a single item with union
+  set_fact:
+    lists_union: "{{ lists_union | union([6]) }}"
+
+- name: Demonstrate appending single item with union
+  debug: var=lists_union
